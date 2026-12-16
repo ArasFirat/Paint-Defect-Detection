@@ -12,6 +12,25 @@ It detects three classes: craters (*Krater*), grains (*Tanecik*) and pinholes (*
 - Excel and JSON reports, downloadable as a ZIP
 - Searchable history of past runs, with rename, export and delete
 
+## Results
+
+The detector is a YOLO11s model fine-tuned from pretrained weights on about 500 hand-labelled microscope images. Scores are for the best checkpoint on the validation images:
+
+| Metric | Score |
+|---|---|
+| mAP50 | 0.706 |
+| mAP50-95 | 0.447 |
+| Precision | 0.665 |
+| Recall | 0.638 |
+
+![Validation mAP50 and mAP50-95 over 100 training epochs](docs/training.svg)
+
+**Training:** 100 epochs at 640 px, batch size 16, SGD. YOLO's augmentation was applied during training, including mosaic, flips, scaling and rotations of up to 10°.
+
+**Limitations:** the model misses roughly a third of labelled defects, and about a third of its detections are wrong, so its output needs a human check. The dataset is small, and there was no separate test set behind these numbers: they come from the same validation images used to pick the checkpoint. More labelled data is the obvious next step.
+
+The weights and images are not published.
+
 ## Structure
 
 ```
